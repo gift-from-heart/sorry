@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Saneey 💐</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--berry:#d6456f;--plum:#4a2b45;--cream:#fffaf6;--sky1:#ffe3d6;--sky2:#e4dcff}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:'Fredoka',system-ui,sans-serif;color:var(--plum);background:linear-gradient(180deg,var(--sky1),var(--sky2));display:flex;justify-content:center;overflow-x:hidden;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.stars i{position:absolute;font-style:normal;opacity:.55;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15;transform:scale(.8)}}
+main{position:relative;width:100%;max-width:440px;min-height:100%;padding:28px 22px 40px;display:flex;flex-direction:column;justify-content:center}
+.step{display:none;text-align:center}
+.step.on{display:block;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}}
+h1{font-size:1.75rem;font-weight:600;line-height:1.2;margin:10px 0 8px}
+p.sub{font-size:1.05rem;line-height:1.5;margin:0 auto 20px;max-width:32ch;opacity:.85}
+.cloudwrap{width:210px;height:170px;margin:0 auto;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cloudwrap svg{width:100%;height:100%;overflow:visible}
+.bob{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.rain{position:absolute;left:50%;top:128px;width:120px;transform:translateX(-50%);display:flex;justify-content:space-around;font-size:14px;transition:opacity .6s}
+.rain span{animation:drop 1s linear infinite}
+.rain span:nth-child(2){animation-delay:.3s}.rain span:nth-child(3){animation-delay:.6s}
+@keyframes drop{from{transform:translateY(-6px);opacity:0}30%{opacity:1}to{transform:translateY(26px);opacity:0}}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+button{font:inherit;font-weight:500;font-size:1.05rem;border:0;border-radius:999px;padding:13px 24px;cursor:pointer;color:#fff;background:var(--berry);box-shadow:0 5px 0 #a82f52;transition:transform .12s,box-shadow .12s}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #a82f52}
+button.soft{background:var(--cream);color:var(--plum);box-shadow:0 5px 0 #e2cfd0}
+button.soft:active{box-shadow:0 1px 0 #e2cfd0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+.meter{height:16px;border-radius:99px;background:var(--cream);margin:0 auto 14px;max-width:260px;overflow:hidden;box-shadow:inset 0 2px 4px #0001}
+.meter b{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb199,var(--berry));border-radius:99px;transition:width .3s}
+.hint{font-size:.95rem;opacity:.75;margin-bottom:16px;min-height:1.4em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;max-width:290px;height:16px;border-radius:99px;background:linear-gradient(90deg,#b8a9ff,#ffb199 55%,var(--berry));margin:18px 0 8px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;border-radius:50%;background:var(--cream);border:4px solid var(--berry);box-shadow:0 3px 8px #0003}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--cream);border:4px solid var(--berry)}
+.emoji{font-size:3rem;margin-top:6px;min-height:3.4rem}
+/* bouquet */
+.bq{position:relative;width:260px;height:230px;margin:0 auto 8px}
+.bq .vase{position:absolute;left:50%;bottom:0;width:98px;height:80px;transform:translateX(-50%);background:linear-gradient(#ffd0dc,#ffb3c6);border-radius:12px 12px 40px 40px;box-shadow:inset -8px 0 0 #0000000d;z-index:2}
+.bq .vase::before{content:"";position:absolute;left:0;right:0;top:16px;height:14px;background:#fff3bf}
+.bq .vase::after{content:"💗";position:absolute;left:50%;top:36px;transform:translateX(-50%);font-size:22px}
+.bq .leaf{position:absolute;bottom:70px;font-size:34px;z-index:1}
+.bq .f{position:absolute;font-size:44px;transform:translateX(-50%);animation:grow .5s cubic-bezier(.2,1.6,.4,1);z-index:1;filter:drop-shadow(0 3px 2px #4a2b4522)}
+@keyframes grow{from{transform:translateX(-50%) scale(0) translateY(50px)}}
+.tray{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tray button{padding:6px 10px;font-size:1.7rem;background:var(--cream);box-shadow:0 4px 0 #e2cfd0;border-radius:18px}
+/* kisses */
+.kiss{font-size:6rem;line-height:1;background:none;box-shadow:none;padding:6px;margin:6px 0 14px;color:inherit;-webkit-tap-highlight-color:transparent}
+.kiss:active{transform:scale(.88);box-shadow:none}
+.kiss.go{animation:pump .3s}
+@keyframes pump{40%{transform:scale(1.25) rotate(-6deg)}}
+/* gift */
+.gift{width:190px;margin:6px auto 4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gift svg{width:100%;overflow:visible}
+.gift .lid{transition:transform .6s cubic-bezier(.3,1.5,.5,1);transform-origin:95px 60px}
+.gift.open .lid{transform:translate(18px,-46px) rotate(18deg)}
+.gift.open .bow{opacity:0;transition:opacity .3s}
+.gift:not(.open){animation:bob 2.4s ease-in-out infinite}
+/* letters */
+.row{font-size:1.35rem;letter-spacing:2px;white-space:nowrap;overflow:hidden;margin:2px 0 10px;opacity:.95}
+.tabs{display:flex;gap:10px;justify-content:center;margin-bottom:14px}
+.tabs button{padding:9px 16px;font-size:.95rem;background:var(--cream);color:var(--plum);box-shadow:0 4px 0 #e2cfd0}
+.tabs button.on{background:var(--berry);color:#fff;box-shadow:0 4px 0 #a82f52}
+.letter{background:var(--cream);border-radius:20px 20px 24px 24px;padding:22px 20px 18px;text-align:left;box-shadow:0 10px 30px #4a2b4522;position:relative}
+.letter::before{content:"";position:absolute;inset:7px;border:2px dashed #f0c9cf;border-radius:16px;pointer-events:none}
+.letter h2{font-family:'Caveat',cursive;font-size:2rem;color:var(--berry);margin-bottom:6px}
+.letter p{font-size:1.05rem;line-height:1.65;min-height:6.5em;white-space:pre-wrap}
+.letter ol{list-style:none;padding:0}
+.letter li{display:flex;gap:10px;align-items:flex-start;font-size:1.02rem;line-height:1.5;margin:0 0 11px;opacity:0;transform:translateY(8px);transition:.5s}
+.letter li.in{opacity:1;transform:none}
+.letter li span{flex:none;font-size:1.25rem}
+.sign{font-family:'Caveat',cursive;font-size:1.7rem;text-align:right;margin-top:8px;color:var(--berry)}
+.seal{display:inline-block;margin-left:6px;transform:rotate(-8deg)}
+.hide{display:none}
+.final{margin-top:22px}
+.final .reply{min-height:3em;margin-top:16px;font-size:1.05rem;line-height:1.5}
+.fall{position:fixed;top:-40px;font-size:24px;pointer-events:none;animation:fall linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(112vh) rotate(360deg)}}
+.float{position:fixed;pointer-events:none;font-size:26px;animation:up 1.1s ease-out forwards;z-index:9}
+@keyframes up{to{transform:translateY(-100px) scale(1.3);opacity:0}}
+.bigb{position:fixed;left:50%;top:40%;font-size:9rem;transform:translate(-50%,-50%) scale(0);animation:bigb 2.2s ease-out forwards;pointer-events:none;z-index:10}
+@keyframes bigb{30%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}to{transform:translate(-50%,-90%) scale(1.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.letter li{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<main>
+
+<section class="step on">
+  <div class="cloudwrap bob" aria-hidden="true"><div class="rain"><span>💧</span><span>💧</span><span>💧</span></div></div>
+  <h1>Saneey, is there still a little storm today?</h1>
+  <p class="sub">I made you a tiny sky full of flowers to fix it. Be honest, I can take it.</p>
+  <div class="btns">
+    <button class="soft" data-next data-say="A tiny bit? Okay. Let’s get it out.">A tiny bit</button>
+    <button data-next data-say="A big one. Fair. I’m not going anywhere.">A big one</button>
+  </div>
+</section>
+
+<section class="step" id="s2">
+  <div class="cloudwrap" aria-label="Tap the cloud" role="button" tabindex="0"></div>
+  <h1 id="s2t">Help me cheer this cloud up</h1>
+  <p class="sub" id="s2s">Tap the cloud.</p>
+  <div class="meter"><b></b></div>
+  <div class="hint"></div>
+  <div class="btns"><button id="n2" class="hide" data-next>It feels better</button></div>
+</section>
+
+<section class="step">
+  <h1>How cuddly are you feeling?</h1>
+  <p class="sub">No wrong answer. I’ll bring whatever you choose.</p>
+  <div class="emoji" id="em">😤</div>
+  <input type="range" id="cuddle" min="0" max="100" value="0" aria-label="Cuddle level">
+  <p class="hint" id="cl">Grumpy. I deserve it.</p>
+  <div class="btns"><button data-next>This is my level</button></div>
+</section>
+
+<section class="step" id="s4">
+  <h1 id="s4t">Build your bouquet 💐</h1>
+  <p class="sub" id="s4s">Pick 8 flowers. Each one is an “I’m sorry”.</p>
+  <div class="bq" id="bq"><span class="leaf" style="left:62px;transform:rotate(-30deg)">🌿</span><span class="leaf" style="right:62px;transform:scaleX(-1) rotate(-30deg)">🌿</span><div class="vase"></div></div>
+  <div class="tray" id="tray"></div>
+  <div class="hint" id="bh">0 / 8 flowers</div>
+  <div class="btns"><button id="n4" class="hide" data-next>Tie the ribbon 🎀</button></div>
+</section>
+
+<section class="step" id="s5">
+  <h1>Kisses, delivered fresh 😘</h1>
+  <p class="sub">Tap my face. I need to send you ten.</p>
+  <button class="kiss" id="kb" aria-label="Send a kiss">😘</button>
+  <div class="meter"><b></b></div>
+  <div class="hint" id="kh">0 / 10 kisses</div>
+  <div class="btns"><button id="n5" class="hide" data-next>All delivered 💋</button></div>
+</section>
+
+<section class="step" id="s6">
+  <h1>Two letters, just for you</h1>
+  <p class="sub">Tap the ribbon to open the box.</p>
+  <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open the gift">
+    <svg viewBox="0 0 190 170" aria-hidden="true">
+      <rect x="22" y="70" width="146" height="90" rx="14" fill="#ffb8c9"/>
+      <rect x="86" y="70" width="18" height="90" fill="#fff3bf"/>
+      <g class="lid">
+        <rect x="14" y="44" width="162" height="34" rx="12" fill="#ff93ad"/>
+        <rect x="86" y="44" width="18" height="34" fill="#fff3bf"/>
+        <g class="bow"><ellipse cx="72" cy="36" rx="24" ry="16" fill="#fff3bf" transform="rotate(-18 72 36)"/><ellipse cx="118" cy="36" rx="24" ry="16" fill="#fff3bf" transform="rotate(18 118 36)"/><circle cx="95" cy="42" r="9" fill="#ffd96b"/></g>
+      </g>
+      <circle cx="62" cy="112" r="4" fill="#4a2b45"/><circle cx="128" cy="112" r="4" fill="#4a2b45"/>
+      <path d="M80 124q15 12 30 0" stroke="#4a2b45" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="50" cy="124" r="8" fill="#ff6f95" opacity=".4"/><circle cx="140" cy="124" r="8" fill="#ff6f95" opacity=".4"/>
+    </svg>
+  </div>
+</section>
+
+<section class="step" id="s7">
+  <div class="row" aria-hidden="true">🌺🌻🌹🌷🌼💐🌸🌺🌻🌹🌷🌼💐🌸</div>
+  <div class="tabs">
+    <button class="on" id="t1">💌 Love letter</button>
+    <button id="t2">📜 Promise letter</button>
+  </div>
+  <div class="letter" id="L1">
+    <h2 class="to"></h2>
+    <p id="txt"></p>
+    <div class="sign"><span class="fr"></span> <span class="seal">💋</span></div>
+  </div>
+  <div class="letter hide" id="L2">
+    <h2 class="to2"></h2>
+    <ol id="pl"></ol>
+    <div class="sign">Signed with love <span class="seal">💋</span><br><span class="fr"></span></div>
+  </div>
+  <div class="row" aria-hidden="true" style="margin-top:14px">🌷🌼💐🌸🌺🌻🌹🌷🌼💐🌸🌺🌻🌹</div>
+  <div class="final">
+    <div class="btns">
+      <button id="yes">I forgive you 💗</button>
+      <button class="soft" id="no">Not yet</button>
+    </div>
+    <div class="reply" id="rp"></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ✏️ EDIT THESE ------------------------------------------------ */
+const NAME   = "Saneey";
+const FROM   = "Your person";
+const LETTER =
+`I’m sorry I hurt you. You didn’t deserve it, and I hate that I made your day heavier.
+
+I’m not writing this to win the argument. I’m writing it because you matter more than being right.
+
+You are the softest, funniest, strongest part of my days. I never want to be the reason that light dims.
+
+Take all the time you need. I’ll be right here, with flowers, snacks and a very big hug. 💐`;
+const PROMISES = [
+ ["🌷","I will listen first, and fix things second."],
+ ["🌻","I will slow down when I feel snappy, and breathe before I speak."],
+ ["🌹","I will say sorry fast, and mean it every time."],
+ ["🌼","I will never make you feel small for being upset."],
+ ["💐","I will remember the little things that make you smile."],
+ ["🌺","I will choose us, even when I’m wrong or tired."],
+ ["💋","I will keep loving you loudly, every single day."]
+];
+/* -------------------------------------------------------------- */
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const FL=['🌺','🌻','🌹','🌷','🌼','💐','🌸'];
+
+// stars + drifting petals
+const st=$('.stars');
+for(let i=0;i<22;i++){const e=document.createElement('i');e.textContent=['✦','·','♡','✧'][i%4];
+  e.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${10+Math.random()*14}px;animation-delay:${Math.random()*4}s;color:#b78bb0`;st.append(e)}
+function rainFlowers(n,gap,pool=FL){if(calm)return;for(let i=0;i<n;i++)setTimeout(()=>{const e=document.createElement('div');e.className='fall';
+  e.textContent=pool[Math.floor(Math.random()*pool.length)];e.style.left=Math.random()*100+'vw';
+  e.style.animationDuration=(3+Math.random()*3)+'s';document.body.append(e);setTimeout(()=>e.remove(),6500)},i*gap)}
+if(!calm)setInterval(()=>rainFlowers(1,0,['🌸','🌷','🌼']),2600);
+
+// cloud character
+const brows=[[[70,70,90,78],[130,70,110,78]],[[70,76,90,76],[130,76,110,76]],[[70,76,90,72],[130,76,110,72]],[[70,74,90,68],[130,74,110,68]],[[70,72,90,66],[130,72,110,66]]];
+const mouths=["M84 108 Q100 94 116 108","M86 104 L114 104","M86 100 Q100 110 114 100","M84 98 Q100 116 116 98","M84 98 Q100 126 116 98 Z"];
+const L=(a)=>`x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="#4a2b45" stroke-width="4" stroke-linecap="round"`;
+const cloudSVG=m=>`<svg viewBox="0 0 200 160"><path d="M52 128c-24 0-38-14-38-32 0-17 14-30 32-31 3-22 22-37 45-37 20 0 36 11 43 28 22-3 42 11 42 32 0 22-18 40-42 40z" fill="${m<2?'#c9c0e8':'#fff'}" stroke="${m<2?'#a89bd3':'#ffd0dc'}" stroke-width="5"/>
+<circle cx="80" cy="92" r="6.5" fill="#4a2b45"/><circle cx="120" cy="92" r="6.5" fill="#4a2b45"/>
+<line ${L(brows[m][0])}/><line ${L(brows[m][1])}/>
+<path d="${mouths[m]}" fill="${m==4?'#ff7c9e':'none'}" stroke="#4a2b45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="64" cy="108" rx="10" ry="6" fill="#ff6f95" opacity="${.25+m*.12}"/><ellipse cx="136" cy="108" rx="10" ry="6" fill="#ff6f95" opacity="${.25+m*.12}"/></svg>`;
+function setCloud(el,m){const r=$('.rain',el);el.innerHTML=(r?r.outerHTML:'')+cloudSVG(m);const n=$('.rain',el);if(n)n.style.opacity=m<2?1:0}
+setCloud($('.step .cloudwrap'),0);
+
+// navigation
+let cur=0;const steps=$$('.step');
+function go(i){steps[cur].classList.remove('on');cur=i;steps[cur].classList.add('on');window.scrollTo(0,0);if(i==6)showLetters()}
+$$('[data-next]').forEach(b=>b.addEventListener('click',()=>{
+  if(b.dataset.say)$('#s2s').textContent=b.dataset.say+' Tap the cloud to cheer it up.';go(cur+1)}));
+function burst(x,y,n,pool=['💗','✨','🌸','💛']){for(let i=0;i<n;i++){const h=document.createElement('div');h.className='float';
+  h.textContent=pool[Math.floor(Math.random()*pool.length)];h.style.left=(x-12+Math.random()*60-30)+'px';h.style.top=y+'px';
+  document.body.append(h);setTimeout(()=>h.remove(),1100)}}
+const key=fn=>e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}};
+
+// step 2: cloud
+const c2=$('#s2 .cloudwrap');let taps=0;const NEED=6;setCloud(c2,0);
+const lines=["Ouch, it’s still gloomy…","It’s peeking out!","A little sunshine!","It’s smiling now 🥹","Almost there!","Look at that. It’s glowing ☀️"];
+function tap(){if(taps>=NEED)return;taps++;
+  setCloud(c2,Math.min(4,Math.round(taps/NEED*4)));
+  c2.classList.remove('shake');void c2.offsetWidth;c2.classList.add('shake');
+  $('#s2 .meter b').style.width=(taps/NEED*100)+'%';$('#s2 .hint').textContent=lines[taps-1];
+  const r=c2.getBoundingClientRect();burst(r.left+r.width/2,r.top+30,1+(taps>3));
+  if(taps>=NEED){$('#n2').classList.remove('hide');$('#s2t').textContent='You did it, '+NAME}}
+c2.addEventListener('click',tap);c2.addEventListener('keydown',key(tap));
+
+// step 3: cuddle
+const lv=[["😤","Grumpy. I deserve it."],["😒","Still side-eyeing me. Fair."],["🙂","Okay, thawing a little."],["🥺","Soft. I’ll bring a blanket."],["🤗","Big hug incoming."],["🥰","Cuddles, snacks and zero talking."]];
+$('#cuddle').addEventListener('input',e=>{const i=Math.min(5,Math.floor(+e.target.value/17));$('#em').textContent=lv[i][0];$('#cl').textContent=lv[i][1]});
+
+// step 4: bouquet builder
+const slots=[[0,172],[-44,150],[44,150],[-80,118],[80,118],[-24,122],[24,122],[0,96]];
+let placed=0;const bq=$('#bq');
+['🌺','🌻','🌹','🌷','🌼','💐'].forEach(f=>{const b=document.createElement('button');b.textContent=f;b.setAttribute('aria-label','Add '+f);
+  b.onclick=()=>{if(placed>=slots.length)return;const s=slots[placed++],e=document.createElement('span');e.className='f';e.textContent=f;
+    e.style.left=`calc(50% + ${s[0]}px)`;e.style.bottom=s[1]+'px';bq.append(e);
+    $('#bh').textContent=placed+' / 8 flowers';
+    if(placed==slots.length){$('#n4').classList.remove('hide');$('#s4t').textContent='Your bouquet, '+NAME;
+      $('#s4s').textContent='Every flower says sorry in a different way.';$('#bh').textContent='Perfect 🥹';$$('#tray button').forEach(x=>x.disabled=true);
+      const r=bq.getBoundingClientRect();burst(r.left+r.width/2,r.top+40,6,['🌸','💗','✨'])}};
+  $('#tray').append(b)});
+
+// step 5: kisses
+let kc=0;
+$('#kb').addEventListener('click',()=>{if(kc>=10)return;kc++;const k=$('#kb');k.classList.remove('go');void k.offsetWidth;k.classList.add('go');
+  const r=k.getBoundingClientRect();burst(r.left+r.width/2,r.top+10,3,['💋','😘','💕','💗']);
+  $('#s5 .meter b').style.width=kc*10+'%';$('#kh').textContent=kc+' / 10 kisses';
+  if(kc>=10){$('#kh').textContent='All 10 delivered 💋💋💋';$('#n5').classList.remove('hide')}});
+
+// step 6: gift
+const g=$('#gift');
+function openGift(){if(g.classList.contains('open'))return;g.classList.add('open');
+  const r=g.getBoundingClientRect();burst(r.left+r.width/2,r.top+20,5);setTimeout(()=>go(6),1100)}
+g.addEventListener('click',openGift);g.addEventListener('keydown',key(openGift));
+
+// step 7: letters
+let shown=false,timer;
+function showLetters(){
+  $$('.to').forEach(e=>e.textContent='Dear '+NAME+',');$('.to2').textContent=NAME+', my promises 🌷';
+  $$('.fr').forEach(e=>e.textContent='— '+FROM);
+  const pl=$('#pl');pl.innerHTML='';PROMISES.forEach(p=>{const li=document.createElement('li');li.innerHTML='<span>'+p[0]+'</span><div></div>';li.lastChild.textContent=p[1];pl.append(li)});
+  if(shown)return;shown=true;let i=0;const el=$('#txt');
+  timer=setInterval(()=>{el.textContent=LETTER.slice(0,++i);if(i>=LETTER.length)clearInterval(timer)},26);
+}
+function tab(n){$('#L1').classList.toggle('hide',n!=1);$('#L2').classList.toggle('hide',n!=2);
+  $('#t1').classList.toggle('on',n==1);$('#t2').classList.toggle('on',n==2);
+  if(n==2)$$('#pl li').forEach((li,i)=>setTimeout(()=>li.classList.add('in'),calm?0:i*650))}
+$('#t1').onclick=()=>tab(1);$('#t2').onclick=()=>tab(2);
+
+$('#yes').addEventListener('click',()=>{
+  $('#rp').textContent='Thank you, my '+NAME+'. I’ll earn it every day. 🥹💗';
+  const b=document.createElement('div');b.className='bigb';b.textContent='💐';document.body.append(b);setTimeout(()=>b.remove(),2300);
+  rainFlowers(70,60,[...FL,'💗','💋','✨'])});
+const nos=["That’s okay. I’ll wait with your favourite snack 🍫","Still here. No rush at all. 🌙","Okay, one more hug-in-advance, in case. 🤍"];let n=0;
+$('#no').addEventListener('click',()=>{$('#rp').textContent=nos[n++%nos.length];$('#no').textContent='Maybe soon?'});
+</script>
+</body>
+</html>
